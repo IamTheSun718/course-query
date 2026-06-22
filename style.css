@@ -1,0 +1,538 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "微软雅黑", "Microsoft Yahei", sans-serif;
+    transition: all 0.25s ease;
+}
+/* 全局根变量，所有主题统一控制 */
+:root {
+    --mainBg: #ffeaf2;
+    --decorLine: #d8a8b8;
+    --moduleBg: rgba(254, 246, 249, 0.6);
+    --textMain: #7a5c68;
+    --btnNormal: #d4a1b6;
+    --btnHover: #c88a9e;
+    --inputBorder: #e8c8d4;
+    --tableHeadBg: rgba(247, 227, 235, 0.8);
+    --tableRowBg: rgba(255, 255, 255, 0.75);
+    --tableHoverBg: var(--moduleBg);
+    --modalBg: rgba(255, 255, 255, 0.85);
+    --shadowColor: rgba(210, 170, 185, 0.2);
+}
+/* 浅蓝天空 */
+body.theme-blue {
+    --mainBg: #e8f4fc;
+    --decorLine: #8ab8e0;
+    --moduleBg: rgba(232, 244, 252, 0.6);
+    --textMain: #486278;
+    --btnNormal: #8ab8e0;
+    --btnHover: #6a9fd0;
+    --inputBorder: #b3d4ee;
+    --tableHeadBg: rgba(200, 225, 245, 0.8);
+    --tableRowBg: rgba(255, 255, 255, 0.75);
+    --tableHoverBg: var(--moduleBg);
+    --modalBg: rgba(255, 255, 255, 0.85);
+    --shadowColor: rgba(100, 150, 200, 0.2);
+}
+/* 橙黄阳光 */
+body.theme-orange {
+    --mainBg: #fff3e0;
+    --decorLine: #f7b378;
+    --moduleBg: rgba(255, 243, 224, 0.6);
+    --textMain: #804e28;
+    --btnNormal: #f7b378;
+    --btnHover: #e89e5b;
+    --inputBorder: #f9cc9c;
+    --tableHeadBg: rgba(255, 230, 200, 0.8);
+    --tableRowBg: rgba(255, 255, 255, 0.75);
+    --tableHoverBg: var(--moduleBg);
+    --modalBg: rgba(255, 255, 255, 0.85);
+    --shadowColor: rgba(230, 150, 80, 0.2);
+}
+/* 绿色自然 */
+body.theme-green {
+    --mainBg: #eaf7ef;
+    --decorLine: #8fc9a1;
+    --moduleBg: rgba(234, 247, 239, 0.6);
+    --textMain: #2d603f;
+    --btnNormal: #8fc9a1;
+    --btnHover: #6eb986;
+    --inputBorder: #b2e0c0;
+    --tableHeadBg: rgba(210, 240, 220, 0.8);
+    --tableRowBg: rgba(255, 255, 255, 0.75);
+    --tableHoverBg: var(--moduleBg);
+    --modalBg: rgba(255, 255, 255, 0.85);
+    --shadowColor: rgba(80, 160, 110, 0.2);
+}
+/* 页面背景滤镜变量 */
+body {
+    --bgOpacity: 1;
+    --bgBlur: 0px;
+    --bgGrayscale: 0%;
+}
+body.bg-filter {
+    background-image: url("/mywbe/./bg-kitty.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: opacity(var(--bgOpacity)) blur(var(--bgBlur)) grayscale(var(--bgGrayscale));
+}
+/* 页面背景 */
+body {
+    min-height: 100vh;
+    background-image: url("/mywbe/./bg-kitty.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: var(--mainBg);
+    padding: 24px;
+    line-height: 1.6;
+}
+/* 主容器 */
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px var(--shadowColor);
+    border-top: 5px solid var(--decorLine);
+    position: relative;
+}
+.container::before,
+.container::after {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 2px;
+    background-color: var(--decorLine);
+    top: 20px;
+}
+.container::before { left: 25px; }
+.container::after { right: 25px; }
+.container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--shadowColor);
+}
+/* 用户栏 */
+.user-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+    font-size: 15px;
+}
+.user-bar span {
+    padding: 5px 14px;
+    background: var(--moduleBg);
+    border-radius: 24px;
+    border: 1px solid var(--decorLine);
+    color: var(--textMain);
+}
+h2 {
+    text-align: center;
+    color: var(--btnNormal);
+    font-size: 26px;
+    margin-bottom: 36px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+h2::before, h2::after {
+    content: "✿";
+    color: var(--decorLine);
+    margin: 0 15px;
+    font-size: 20px;
+}
+h3 {
+    color: var(--textMain);
+    margin: 0 0 16px 0;
+    border-left: 5px solid var(--decorLine);
+    padding: 6px 14px;
+    font-size: 18px;
+    font-weight: 500;
+    background: var(--moduleBg);
+    border-radius: 0 22px 22px 0;
+    display: inline-block;
+}
+.add-course {
+    border: 1px solid var(--inputBorder);
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    background: var(--moduleBg);
+    box-shadow: inset 0 1px 4px rgba(232, 200, 212, 0.25);
+}
+.add-course:hover {
+    box-shadow: 0 3px 10px var(--shadowColor), inset 0 1px 4px rgba(232, 200, 212, 0.25);
+}
+.search-area {
+    border: 1px solid var(--inputBorder);
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    background: var(--moduleBg);
+    box-shadow: inset 0 1px 4px rgba(232, 200, 212, 0.25);
+}
+.search-area:hover {
+    box-shadow: 0 3px 10px var(--shadowColor), inset 0 1px 4px rgba(232, 200, 212, 0.25);
+}
+.form-item {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+}
+.form-item label {
+    width: 105px;
+    color: var(--textMain);
+    font-size: 14px;
+    position: relative;
+}
+.form-item label::before {
+    content: "•";
+    color: var(--btnNormal);
+    margin-right: 5px;
+    font-size: 18px;
+}
+.form-item input, .form-item select,
+.search-row input, .search-row select {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--inputBorder);
+    border-radius: 24px;
+    font-size: 14px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+}
+.form-item input:focus, .form-item select:focus,
+.search-row input:focus, .search-row select:focus {
+    border-color: var(--btnNormal);
+    box-shadow: 0 0 0 3px rgba(212, 161, 182, 0.22);
+}
+.search-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 9px 20px;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    background-color: var(--btnNormal);
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(180, 140, 155, 0.28);
+    background-color: var(--btnHover);
+}
+.btn:active { transform: translateY(0); }
+.btn.reset { background: #dac90c; }
+.edit-btn { background: #cf7a0b; }
+.del-btn { background: #de110a; }
+.logout-btn { background: #a2a1a1; }
+.export-btn {background:#27ae60;}
+/* 课程表格全部变量化，切换主题自动变色 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--shadowColor);
+}
+th {
+    background: var(--tableHeadBg);
+    color: var(--textMain);
+    padding: 12px 10px;
+    font-size: 14px;
+}
+td {
+    border: 1px solid var(--inputBorder);
+    padding: 12px 10px;
+    color: var(--textMain);
+    background: var(--tableRowBg);
+}
+tbody tr:hover td {
+    background: var(--tableHoverBg);
+}
+.empty-tip {
+    color: var(--textMain);
+    height: 70px;
+}
+/* 弹窗 */
+.edit-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(90, 70, 80, 0.25);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.modal-content {
+    background: var(--modalBg);
+    padding: 28px;
+    border-radius: 14px;
+    width: 500px;
+    box-shadow: 0 8px 25px var(--shadowColor);
+    transform: scale(0.93);
+    border-top: 4px solid var(--decorLine);
+}
+.edit-modal[style*="flex"] .modal-content { transform: scale(1); }
+.modal-btn {
+    margin-top: 24px;
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+}
+/* 登录容器 */
+.login-container {
+    width: 460px;
+    margin: 90px auto;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 38px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px var(--shadowColor);
+    border-top: 5px solid var(--decorLine);
+    position: relative;
+}
+.login-container::before,
+.login-container::after {
+    content: "✿";
+    color: var(--decorLine);
+    position: absolute;
+    font-size: 18px;
+}
+.login-container::before { top: 18px; left: 18px; }
+.login-container::after { top: 18px; right: 18px; }
+.login-container:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px var(--shadowColor);
+}
+.switch-text {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--textMain);
+}
+.switch-text span {
+    color: var(--btnNormal);
+    cursor: pointer;
+}
+.switch-text span:hover {
+    text-decoration: underline;
+    color: var(--btnHover);
+}
+.panel { display: block; }
+.register-panel { display: none; }
+/* 悬浮滑出风格面板核心样式 */
+.theme-wrap {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 9999;
+    padding-left: 8px;
+}
+.theme-panel {
+    background: rgba(255,255,255,0.88);
+    padding: 16px;
+    border-radius: 14px 0 0 14px;
+    box-shadow: -2px 0 12px rgba(0,0,0,0.12);
+    transform: translateX(calc(100% - 8px));
+    transition: transform 0.3s ease;
+}
+.theme-wrap:hover .theme-panel {
+    transform: translateX(0);
+}
+.theme-panel h4 {
+    text-align: center;
+    margin-bottom: 12px;
+    color: #666;
+    font-size: 15px;
+}
+.theme-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.theme-btn {
+    border: none;
+    padding: 7px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+    color: #fff;
+}
+.theme-btn:hover {
+    transform: scale(1.04);
+}
+.btn-pink {background: #d4a1b6;}
+.btn-blue {background: #8ab8e0;}
+.btn-orange {background: #f7b378;}
+.btn-green {background: #8fc9a1;}
+.upload-box p {
+    font-size: 12px;
+    color: #888;
+    margin: 8px 0 4px;
+}
+#customBg {
+    display: none;
+}
+.upload-label {
+    display:block;
+    text-align:center;
+    padding:6px;
+    background:#b4c8d8;
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    cursor:pointer;
+}
+/* ========== 新增背景滤镜调节面板样式 ========== */
+.filter-control {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--inputBorder);
+}
+.filter-control h5 {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+    text-align: center;
+}
+.slider-item {
+    margin: 8px 0;
+}
+.slider-item label {
+    font-size: 12px;
+    color: #555;
+    display: block;
+    margin-bottom: 3px;
+}
+.slider-item input[type="range"] {
+    width: 100%;
+}
+/* ========== 课表可视化视图样式 ========== */
+.view-switch {
+    margin-bottom: 16px;
+    text-align: center;
+}
+.view-switch .btn {
+    margin: 0 6px;
+}
+.timetable-wrap {
+    display: none;
+}
+.timetable-wrap.show {
+    display: block;
+}
+.course-list-wrap.hide {
+    display: none;
+}
+.timetable-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+.timetable-weekday {
+    flex: 1;
+    min-width: 130px;
+    border: 1px solid var(--inputBorder);
+    min-height: 120px;
+    border-radius: 10px;
+    background: var(--tableRowBg);
+    padding: 8px;
+}
+.timetable-weekday h4 {
+    text-align: center;
+    color: var(--textMain);
+    font-size: 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--decorLine);
+    padding-bottom: 4px;
+}
+.timetable-course-item {
+    font-size: 12px;
+    padding:4px;
+    margin:4px 0;
+    background: var(--moduleBg);
+    border-radius:6px;
+    border-left:3px solid var(--btnNormal);
+}
+/* ========== 移动端响应式媒体查询 ========== */
+@media screen and (max-width: 992px) {
+    .container {
+        padding: 20px 16px;
+    }
+    h2 {
+        font-size: 22px;
+    }
+    .form-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .form-item label {
+        width: 100%;
+    }
+    .search-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    table th, table td {
+        padding: 8px 4px;
+        font-size: 12px;
+    }
+    .modal-content {
+        width: 92%;
+    }
+    /* 侧边主题面板移动端底部悬浮 */
+    .theme-wrap {
+        top: auto;
+        bottom: 0;
+        right: 50%;
+        transform: translateX(50%);
+    }
+    .theme-panel {
+        border-radius: 14px 14px 0 0;
+        transform: translateY(calc(100% - 8px));
+    }
+    .theme-wrap:hover .theme-panel {
+        transform: translateY(0);
+    }
+}
+@media screen and (max-width: 576px) {
+    .user-bar {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-end;
+    }
+    .login-container {
+        width: 94%;
+        padding: 24px 16px;
+        margin: 40px auto;
+    }
+    .btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    .timetable-weekday {
+        min-width: 110px;
+    }
+}

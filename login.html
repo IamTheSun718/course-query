@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录注册</title>
+    <link rel="stylesheet" href="/myweb/style.css">
+</head>
+<body>
+<div class="login-container">
+    <h2>课程管理系统</h2>
+    <!-- 登录面板 -->
+    <div class="login-panel panel">
+        <div class="form-item">
+            <label>学号</label>
+            <input type="text" id="loginStuId" placeholder="请输入学号">
+        </div>
+        <div class="form-item">
+            <label>姓名</label>
+            <input type="text" id="loginName" placeholder="请输入姓名">
+        </div>
+        <div class="form-item">
+            <label>密码</label>
+            <input type="password" id="loginPwd" placeholder="请输入密码">
+        </div>
+        <div class="form-item">
+            <label></label>
+            <button class="btn" id="loginBtn">登录</button>
+        </div>
+    </div>
+    <!-- 注册面板 -->
+    <div class="register-panel panel">
+        <div class="form-item">
+            <label>学号</label>
+            <input type="text" id="regStuId" placeholder="请输入学号">
+        </div>
+        <div class="form-item">
+            <label>姓名</label>
+            <input type="text" id="regName" placeholder="请输入姓名">
+        </div>
+        <div class="form-item">
+            <label>密码</label>
+            <input type="password" id="regPwd" placeholder="设置登录密码">
+        </div>
+        <div class="form-item">
+            <label></label>
+            <button class="btn" id="regBtn">注册</button>
+        </div>
+    </div>
+    <div class="switch-text">
+        <span id="toRegister">没有账号？点击注册</span>
+        <span id="toLogin" style="display:none;">已有账号？点击登录</span>
+    </div>
+</div>
+
+<!-- 侧边主题面板 -->
+<div class="theme-wrap">
+    <div class="theme-panel">
+        <h4>主题设置</h4>
+        <div class="theme-buttons">
+            <button class="theme-btn btn-pink" data-theme="">默认粉色</button>
+            <button class="theme-btn btn-blue" data-theme="theme-blue">浅蓝主题</button>
+            <button class="theme-btn btn-orange" data-theme="theme-orange">橙黄主题</button>
+            <button class="theme-btn btn-green" data-theme="theme-green">绿色主题</button>
+        </div>
+        <div class="upload-box">
+            <p>自定义背景图</p>
+            <label class="upload-label" for="customBg">上传图片</label>
+            <input type="file" id="customBg" accept="image/*">
+        </div>
+        <!-- 背景滤镜调节 -->
+        <div class="filter-control">
+            <h5>背景滤镜调节</h5>
+            <div class="slider-item">
+                <label>透明度</label>
+                <input type="range" min="0.2" max="1" step="0.05" id="opacitySlider">
+            </div>
+            <div class="slider-item">
+                <label>模糊程度</label>
+                <input type="range" min="0" max="10" step="1" id="blurSlider">
+            </div>
+            <div class="slider-item">
+                <label>灰度</label>
+                <input type="range" min="0" max="100" step="5" id="graySlider">
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/mywbe/script.js"></script>
+</body>
+</html>
